@@ -9,6 +9,7 @@ button,input,textarea,select{font:inherit;color:inherit}:focus-visible{outline:2
 .wrap{max-width:1000px;margin:0 auto;padding:0 14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .opt.struck{text-decoration:line-through;text-decoration-thickness:2px}.fullline{display:block;margin-top:8px;font-size:1.08em}
+.row.sent{display:block;font-size:1.12em;line-height:2.6}.sent .opt{display:inline-block;margin:0;padding:2px 4px;min-height:0;background:transparent;border:0;border-bottom:2px dashed currentColor;border-radius:4px;line-height:1.5;text-align:left}.sent .opt.ok{background:var(--ok)}.sent .opt.bad{background:var(--bad)}
 </style></head><body>
 <style>
 .mast{background:linear-gradient(120deg,var(--green),var(--green2));color:#fff;border-bottom:10px solid;border-image:linear-gradient(90deg,#F2A068 0 33%,#F0CB66 33% 66%,#C5DD84 66%) 1}
@@ -274,8 +275,8 @@ kwt(i,n){const[first,key,a,b,ok]=KWT[i];const d=$(`<div class="item"><p><b>${n}.
 link(i,n){const[q,o,a,why]=LINK[i];const d=$(`<div class="item"><p><b>${n}.</b> ${esc(q)}</p><div class="row"></div></div>`);
  shuffle(o.map((t,j)=>[t,j])).forEach(([t,j])=>{const b=$(`<button class="opt">${esc(t)}</button>`);b.onclick=()=>{d.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));b.classList.add(j===a?'ok':'bad');fb(d,j===a,j===a?esc(why):'Have another go. '+esc(why));if(!d.dataset.done){d.dataset.done=1;mark('link',i,j===a)}};d.querySelector('.row').append(b)});return d},
 gap:(i,n)=>gapSet([i,...shuffle(GAP.map((_,j)=>j).filter(j=>j!==i)).slice(0,3)],[i],n),
-err(i,n){const[seg,w,fix,why]=ERR[i];const d=$(`<div class="item"><p><b>${n}.</b> Tap the part with the mistake.</p><div class="row"></div></div>`);
- seg.forEach((t,j)=>{const b=$(`<button class="opt">${esc(t)}</button>`);b.onclick=()=>{if(d.dataset.solved)return;b.classList.add(j===w?'ok':'bad');if(!d.dataset.done){d.dataset.done=1;mark('err',i,j===w)}if(j===w){d.dataset.solved=1;b.classList.add('struck')}const full=seg.map((x,k)=>k===w?`<b>${esc(ERR[i][4]||fix)}</b>`:esc(x)).join(' ');fb(d,j===w,j===w?`→ <b>${esc(fix)}</b>. ${esc(why)}<span class="fullline">Correct sentence: ${full}</span>`:'This part is correct. Keep looking.')};d.querySelector('.row').append(b)});return d}
+err(i,n){const[seg,w,fix,why]=ERR[i];const d=$(`<div class="item"><p><b>${n}.</b> This is one sentence. Tap the part with the mistake.</p><div class="row sent"></div></div>`);
+ seg.forEach((t,j)=>{const b=$(`<button class="opt">${esc(t)}</button>`);b.onclick=()=>{if(d.dataset.solved)return;b.classList.add(j===w?'ok':'bad');if(!d.dataset.done){d.dataset.done=1;mark('err',i,j===w)}if(j===w){d.dataset.solved=1;b.classList.add('struck')}const full=seg.map((x,k)=>k===w?`<b>${esc(ERR[i][4]||fix)}</b>`:esc(x)).join(' ');fb(d,j===w,j===w?`→ <b>${esc(fix)}</b>. ${esc(why)}<span class="fullline">Correct sentence: ${full}</span>`:'This part is correct. Keep looking.')};d.querySelector('.row').append(b,' ')});return d}
 };
 function exercise(title,note,kind){const s=$(`<section class="box"><h2>${title}</h2><p class="muted">${note}</p></section>`);KINDS[kind].forEach((_,i)=>s.append(R[kind](i,i+1)));return s}
 
