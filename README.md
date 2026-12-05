@@ -6,3 +6,4 @@ Words and phrases for IELTS Writing Task 2.
 - `education/`: Education topic
 - `cities/`: Cities topic
 - `environment/`: Environment topic
+- `technology/`: Technology topic
