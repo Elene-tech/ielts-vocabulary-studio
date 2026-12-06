@@ -9,3 +9,4 @@ Words and phrases for IELTS Writing Task 2.
 - `technology/`: Technology topic
 - `society/`: Society topic
 - `health/`: Health topic
+- `work/`: Work and Money topic
