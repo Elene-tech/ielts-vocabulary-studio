@@ -8,3 +8,4 @@ Words and phrases for IELTS Writing Task 2.
 - `environment/`: Environment topic
 - `technology/`: Technology topic
 - `society/`: Society topic
+- `health/`: Health topic

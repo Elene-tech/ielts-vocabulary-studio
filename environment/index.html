@@ -23,6 +23,7 @@ nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
 main{padding-block:20px 60px}main>*+*{margin-top:16px}
 .box{background:#fff;border:2.5px solid var(--edge);border-radius:16px;padding:16px 18px}
 .muted{color:var(--ink2);font-size:14.5px;margin:0 0 10px}
+.qtext{font-weight:700;color:#4A2FA8;font-size:17px;margin:0 0 10px}.legend{font-style:italic;color:var(--ink2);font-size:14.5px;margin:0 0 10px}
 .btn{min-height:44px;border-radius:10px;padding:6px 16px;font-weight:700;cursor:pointer;border:2.5px solid var(--edge);background:#fff}
 .btn.p{background:var(--green);color:#fff}.btn[disabled]{opacity:.5;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
@@ -341,7 +342,7 @@ words:['2 · Vocabulary',v=>{v.append(cards());
 practice:['3 · Word practice',v=>{v.append(gapExercise(),again(matching),again(()=>exercise('Choose the linker','Which word shows the right connection?','link')))}],
 para:['4 · Paraphrase',v=>{const verbs=exercise('Verb collocations · Rewrite','Say the same idea with both verb phrases. You can change the form of the verb.','pv');v.append(exercise('Task 1 · Use the phrase','Say the same idea with the phrase given.','p1'),exercise('Task 2 · Use two phrases','Rewrite the sentence with both phrases.','p2'),exercise('Task 3 · Combine two ideas','Add your own idea B and join it to idea A with the linker. Include both sides.','p3'),exercise('Task 4 · Rewrite with prompts','Make a more advanced sentence with the same meaning. Use all the prompts.','up'),exercise('Task 5 · Key word transformation','Complete the second sentence so that it means the same. Use the key word without changing it, and two to six words.','kwt'),verbs)}],
 build:['5 · Your sentences',v=>{v.append(exercise('Write from words','Use all the words in your own sentence. You can change the form of a word.','make'),exercise('Write with verbs','Use all three verb phrases. One sentence or two. You can change the form of a verb.','mv'),again(()=>exercise('Word clinic','Find the wrong word or collocation.','err')))}],
-essay:['6 · Words in an essay',v=>{v.append($(`<section class="box essay"><h2>Plastic waste</h2><p class="muted">${QUESTIONS[0]}</p><p class="muted">Yellow: linking language. Green: topic vocabulary. Learn from the structure; do not memorise the text.</p>${ESSAY.map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join('')}</section>`))}],
+essay:['6 · Words in an essay',v=>{v.append($(`<section class="box essay"><h2>Plastic waste</h2><p class="qtext">${QUESTIONS[0]}</p><p class="legend">Yellow: linking language. Green: topic vocabulary. Learn from the structure; do not memorise the text.</p>${ESSAY.map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join('')}</section>`))}],
 lab:['7 · Use in writing',v=>{const s=$(`<section class="box"><h2>Paragraph lab</h2><p class="muted">Write one body paragraph (80–120 words): Idea → Explain → Example → Result.</p>
 <label class="pick">Choose a question<select>${QUESTIONS.map((q,i)=>`<option value="${i}">${i+1}. ${q}</option>`).join('')}</select></label>
 <textarea style="min-height:220px;margin-top:10px" aria-label="Your paragraph"></textarea>
