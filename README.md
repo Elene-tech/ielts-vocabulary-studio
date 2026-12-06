@@ -10,3 +10,4 @@ Words and phrases for IELTS Writing Task 2.
 - `society/`: Society topic
 - `health/`: Health topic
 - `work/`: Work and Money topic
+- `crime/`: Crime and Punishment topic
