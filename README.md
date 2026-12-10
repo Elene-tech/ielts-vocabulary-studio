@@ -11,4 +11,4 @@ Words and phrases for IELTS Writing Task 2.
 - `health/`: Health topic
 - `work/`: Work and Money topic
 - `crime/`: Crime and Punishment topic
-- `media/, travel/, food/, sport/, family/, money/`: Media and Advertising topic
+- `media/, travel/, food/, sport/, family/, money/, housing/`: Media and Advertising topic
